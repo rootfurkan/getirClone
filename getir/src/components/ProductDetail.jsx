@@ -1,6 +1,6 @@
 // product: App.jsx'ten gelen seçili ürün objesi
 // onBack: "Geri Dön" butonuna tıklanınca çalışır, ürünler sayfasına döner
-export default function ProductDetail({ product, onBack }) {
+export default function ProductDetail({ product, onBack, onAddToCart }) {
   // product null ise hiçbir şey render etme (güvenlik önlemi)
   if (!product) return null;
 
@@ -38,7 +38,9 @@ export default function ProductDetail({ product, onBack }) {
               <span className="detail-price">{product.price.toFixed(2)} ₺</span>
 
               {/* Sepete ekle butonu */}
-              <button className="detail-add-button">Sepete Ekle</button>
+              <button className="detail-add-button" onClick={() => onAddToCart(product)}>
+                Sepete Ekle
+              </button>
             </div>
           </div>
         </div>

@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-export default function Navbar({onLoginClick ,isLoggedIn, onLogoutClick, setView}) {
+export default function Navbar({onLoginClick ,isLoggedIn, onLogoutClick, setView, view, cartCount, onCartClick}) {
   const [darkMode, setDarkMode] = useState(false); //varsayılan light mode
 
   const toggleDarkMode = () => {
@@ -18,11 +18,24 @@ export default function Navbar({onLoginClick ,isLoggedIn, onLogoutClick, setView
           <span
           onClick={()=> setView('products')}
           >Ürünler</span>
-          <span>Hakkımızda</span>
-          <span>İletişim</span>
+          <span onClick={() => setView('about')}>Hakkımızda</span>
+          <span onClick={() => setView('contact')}>İletişim</span>
         </div>
 
         <div className="header-actions">
+          {/* Sepet ikonu sadece products veya product-detail sayfasındayken görünür */}
+          {(view === 'products' || view === 'product-detail') && (
+            <button
+              type="button"
+              onClick={onCartClick}
+              className="cart-button"
+              aria-label="Sepetim"
+            >
+              🛒
+              {/* Sepette ürün varsa adet rozetini göster */}
+              {cartCount > 0 && <span className="cart-badge">{cartCount}</span>}
+            </button>
+          )}
           {isLoggedIn ?
             <button className="login-button"
             onClick={onLogoutClick}
