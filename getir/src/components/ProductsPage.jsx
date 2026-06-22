@@ -7,7 +7,7 @@ const data = (MOCK_PRODUCTS && MOCK_PRODUCTS.length > 0) ? MOCK_PRODUCTS : fallb
 
 // onProductClick: karta tıklanınca App.jsx'teki handleProductClick'i çağırır
 // initialCategory: anasayfadan gelen kategori adı; yoksa "all" (tümü) varsayılan
-export default function ProductsPage({ onProductClick, initialCategory = "all" }) {
+export default function ProductsPage({ onProductClick, initialCategory = "all", onAddToCart }) {
   const [activeCategory, setActiveCategory] = useState(initialCategory); // başlangıç filtresi initialCategory'den gelir
 
   // activeCategory "all" ise tüm ürünler, değilse sadece o kategoridekiler
@@ -57,7 +57,15 @@ export default function ProductsPage({ onProductClick, initialCategory = "all" }
               <div className="product-footer">
                 <span className="product-price">{product.price.toFixed(2)} ₺</span>
                 {/* e.stopPropagation: kart tıklamasının (detay açma) tetiklenmesini engeller */}
-                <button className="product-add-button" onClick={(e) => e.stopPropagation()}>+ Ekle</button>
+                <button
+                  className="product-add-button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onAddToCart(product);
+                  }}
+                >
+                  + Ekle
+                </button>
               </div>
             </div>
           ))}

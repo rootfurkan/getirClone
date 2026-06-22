@@ -936,6 +936,124 @@
     }
   }
 
+  /* About (Hakkımızda) */
+  .about {
+    @apply w-full bg-getir-light py-16 transition-colors duration-200;
+  }
+
+  .dark .about {
+    @apply bg-getir-dark;
+  }
+
+  .about-container {
+    @apply mx-auto max-w-3xl px-6;
+  }
+
+  .about-subtitle {
+    @apply text-sm font-semibold uppercase tracking-wide text-getir-purple;
+  }
+
+  .dark .about-subtitle {
+    @apply text-getir-yellow;
+  }
+
+  .about-title {
+    @apply mb-6 mt-2 text-3xl font-bold leading-snug text-getir-dark;
+  }
+
+  .dark .about-title {
+    @apply text-white;
+  }
+
+  .about-text {
+    @apply mb-4 text-[15px] leading-relaxed text-getir-gray;
+  }
+
+  .about-values-grid {
+    @apply mt-10 grid grid-cols-3 gap-6;
+  }
+
+  .value-card {
+    @apply rounded-xl border border-transparent bg-white p-6 shadow-sm transition-colors duration-200;
+  }
+
+  .dark .value-card {
+    @apply border-getir-border-dark bg-getir-card-dark;
+  }
+
+  .value-title {
+    @apply mb-2 text-lg font-bold text-getir-purple;
+  }
+
+  .dark .value-title {
+    @apply text-getir-yellow;
+  }
+
+  .value-desc {
+    @apply text-sm leading-relaxed text-getir-gray;
+  }
+
+  /* Contact (İletişim) */
+  .contact {
+    @apply w-full bg-getir-light py-16 transition-colors duration-200;
+  }
+
+  .dark .contact {
+    @apply bg-getir-dark;
+  }
+
+  .contact-container {
+    @apply mx-auto max-w-3xl px-6;
+  }
+
+  .contact-subtitle {
+    @apply text-sm font-semibold uppercase tracking-wide text-getir-purple;
+  }
+
+  .dark .contact-subtitle {
+    @apply text-getir-yellow;
+  }
+
+  .contact-title {
+    @apply mb-4 mt-2 text-3xl font-bold leading-snug text-getir-dark;
+  }
+
+  .dark .contact-title {
+    @apply text-white;
+  }
+
+  .contact-text {
+    @apply mb-8 text-[15px] leading-relaxed text-getir-gray;
+  }
+
+  .contact-info-list {
+    @apply flex flex-col gap-4;
+  }
+
+  .contact-info-row {
+    @apply flex items-center gap-3 rounded-xl bg-white p-4 text-[15px] text-getir-dark shadow-sm transition-colors duration-200;
+  }
+
+  .dark .contact-info-row {
+    @apply bg-getir-card-dark text-white;
+  }
+
+  .contact-icon {
+    @apply text-xl;
+  }
+
+  .contact-socials {
+    @apply mt-8 flex gap-4;
+  }
+
+  .contact-social-link {
+    @apply rounded-lg bg-getir-purple px-4 py-2 text-sm font-semibold text-white transition-all duration-200 hover:bg-getir-purple-dark;
+  }
+
+  .dark .contact-social-link {
+    @apply bg-getir-yellow text-getir-dark hover:bg-white;
+  }
+
   @media (max-width: 1024px) {
     .products-grid {
       @apply grid-cols-3;
@@ -951,6 +1069,172 @@
   @media (max-width: 480px) {
     .products-grid {
       @apply grid-cols-1;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .about-values-grid {
+      @apply grid-cols-1;
+    }
+  }
+
+  /* Cart icon (Navbar) */
+  .cart-button {
+    @apply relative flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border-0 bg-transparent text-xl transition-colors duration-200 hover:bg-getir-purple-soft;
+  }
+
+  .dark .cart-button {
+    @apply hover:bg-white/10;
+  }
+
+  .cart-badge {
+    @apply absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-getir-yellow text-xs font-bold text-getir-dark;
+  }
+
+  /* Cart page (Sepetim) */
+  .cart-page {
+    @apply w-full bg-getir-light py-12 transition-colors duration-200;
+  }
+
+  .dark .cart-page {
+    @apply bg-getir-dark;
+  }
+
+  .cart-container {
+    @apply mx-auto max-w-3xl px-6;
+  }
+
+  .cart-back-button {
+    @apply mb-6 cursor-pointer rounded-lg border-0 bg-transparent text-sm font-semibold text-getir-purple transition-colors duration-200 hover:text-getir-purple-dark;
+  }
+
+  .dark .cart-back-button {
+    @apply text-getir-yellow hover:text-white;
+  }
+
+  .cart-header {
+    @apply mb-6 flex items-center justify-between;
+  }
+
+  .cart-title {
+    @apply text-2xl font-bold text-getir-dark;
+  }
+
+  .dark .cart-title {
+    @apply text-white;
+  }
+
+  .cart-clear-link {
+    @apply cursor-pointer text-sm font-semibold text-getir-purple transition-colors duration-200 hover:text-getir-purple-dark;
+  }
+
+  .dark .cart-clear-link {
+    @apply text-getir-yellow hover:text-white;
+  }
+
+  .cart-empty {
+    @apply rounded-xl bg-white p-8 text-center text-getir-gray shadow-sm;
+  }
+
+  .dark .cart-empty {
+    @apply bg-getir-card-dark text-getir-gray;
+  }
+
+  .cart-items {
+    @apply flex flex-col gap-4;
+  }
+
+  .cart-item {
+    @apply flex items-center gap-4 rounded-xl bg-white p-4 shadow-sm transition-colors duration-200;
+  }
+
+  .dark .cart-item {
+    @apply bg-getir-card-dark;
+  }
+
+  .cart-item-image {
+    @apply h-16 w-16 rounded-lg object-cover;
+  }
+
+  .cart-item-info {
+    @apply flex-1;
+  }
+
+  .cart-item-title {
+    @apply m-0 text-[15px] font-semibold text-getir-dark;
+  }
+
+  .dark .cart-item-title {
+    @apply text-white;
+  }
+
+  .cart-item-unit {
+    @apply text-sm text-getir-gray;
+  }
+
+  .cart-item-controls {
+    @apply flex items-center gap-3;
+  }
+
+  .cart-icon-button {
+    @apply cursor-pointer rounded-lg border-0 bg-transparent p-2 text-base text-getir-gray transition-colors duration-200 hover:text-red-500;
+  }
+
+  .cart-quantity-btn {
+    @apply flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border-0 bg-getir-purple-soft text-base font-bold text-getir-purple transition-colors duration-200 hover:bg-getir-purple hover:text-white;
+  }
+
+  .dark .cart-quantity-btn {
+    @apply bg-white/10 text-getir-yellow hover:bg-getir-yellow hover:text-getir-dark;
+  }
+
+  .cart-quantity-value {
+    @apply w-6 text-center text-[15px] font-semibold text-getir-dark;
+  }
+
+  .dark .cart-quantity-value {
+    @apply text-white;
+  }
+
+  .cart-item-price {
+    @apply w-20 text-right text-[15px] font-bold text-getir-purple;
+  }
+
+  .dark .cart-item-price {
+    @apply text-getir-yellow;
+  }
+
+  .cart-total-row {
+    @apply mt-6 flex items-center justify-between rounded-xl bg-white p-5 shadow-sm transition-colors duration-200;
+  }
+
+  .dark .cart-total-row {
+    @apply bg-getir-card-dark;
+  }
+
+  .cart-total-label {
+    @apply text-base font-semibold text-getir-dark;
+  }
+
+  .dark .cart-total-label {
+    @apply text-white;
+  }
+
+  .cart-total-value {
+    @apply text-xl font-bold text-getir-purple;
+  }
+
+  .dark .cart-total-value {
+    @apply text-getir-yellow;
+  }
+
+  @media (max-width: 640px) {
+    .cart-item {
+      @apply flex-wrap;
+    }
+
+    .cart-item-price {
+      @apply w-full text-left;
     }
   }
 }
